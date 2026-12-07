@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio | Adrifa Ammar Savero</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --accent: #3b82f6;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navigasi */
+    header {
+      background: var(--card);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav {
+      max-width: 1000px;
+      margin: auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+
+    .nav-links a {
+      margin-left: 1.5rem;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: white;
+      padding: 4.5rem 1.5rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p.subtitle {
+      font-size: 1.15rem;
+      opacity: 0.9;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-buttons a {
+      display: inline-block;
+      margin: 0.4rem;
+      padding: 0.7rem 1.4rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .btn-primary {
+      background: white;
+      color: var(--primary);
+    }
+
+    .btn-outline {
+      border: 1.5px solid white;
+      color: white;
+    }
+
+    .hero-buttons a:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    /* Container & Sections */
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 2.5rem 1.5rem;
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    h2.section-title {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 1.2rem;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 0.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      margin-bottom: 1rem;
+    }
+
+    /* Grid Layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .badge-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .badge {
+      background: #eff6ff;
+      color: var(--primary);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid #bfdbfe;
+    }
+
+    ul.clean-list {
+      list-style: none;
+    }
+
+    ul.clean-list li {
+      padding: 0.6rem 0;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+
+    ul.clean-list li:last-child {
+      border-bottom: none;
+    }
+
+    ul.clean-list li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Kontak & Footer */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .contact-item {
+      background: var(--card);
+      padding: 1rem;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      font-size: 0.95rem;
+    }
+
+    .contact-item strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 0.2rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: #1e293b;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hero h1 { font-size: 1.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <nav>
+      <div class="logo">Adrifa.</div>
+      <div class="nav-links">
+        <a href="#tentang">Tentang</a>
+        <a href="#pengalaman">Pengalaman</a>
+        <a href="#pendidikan">Pendidikan</a>
+        <a href="#pelatihan">Sertifikasi</a>
+        <a href="#keahlian">Keahlian</a>
+        <a href="#kontak">Kontak</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>Adrifa Ammar Savero</h1>
+    <p class="subtitle">Lulusan D-IV Sistem Informasi Bisnis &bull; Teknologi Informasi</p>
+    <div class="hero-buttons">
+      <a href="https://linkedin.com" target="_blank" class="btn-primary">LinkedIn</a>
+      <a href="https://google.com" target="_blank" class="btn-outline">Portofolio Drive</a>
+      <a href="mailto:adrifavero24@gmail.com" class="btn-outline">Hubungi Saya</a>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- Tentang Saya -->
+    <section id="tentang">
+      <h2 class="section-title">Tentang Saya</h2>
+      <div class="card">
+        <p>
+          Saya berusia 25 tahun dengan latar belakang pendidikan <strong>D-IV Sistem Informasi Bisnis, Teknologi Informasi Politeknik Negeri Malang</strong>. Saya memiliki berbagai pengalaman dan paparan praktis selama masa studi, terbiasa bekerja dengan baik di bawah tekanan, serta baru saja menyelesaikan pelatihan kerja di <strong>Balai Latihan Kerja (BLK) Madiun</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Pengalaman & Pendidikan -->
+    <div class="grid-2">
+      <section id="pengalaman">
+        <h2 class="section-title">Pengalaman Kerja</h2>
+        <div class="card">
+          <h3>Praktek Kerja Industri (Prakerin)</h3>
+          <p class="meta">CV. Karya Solusi Bersama &bull; 2024</p>
+          <ul class="clean-list">
+            <li>Menganalisis eksposur dan algoritma media sosial dalam pemasaran konstruksi.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="pendidikan">
+        <h2 class="section-title">Pendidikan</h2>
+        <div class="card">
+          <h3>Politeknik Negeri Malang</h3>
+          <p class="meta">D-IV Sistem Informasi Bisnis / Teknologi Informasi (2020 – 2024)</p>
+          <p><strong>IPK:</strong> 3.14</p>
+        </div>
+        <div class="card">
+          <h3>SMA Negeri 5 Madiun</h3>
+          <p class="meta">2017 – 2020</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Keahlian -->
+    <section id="keahlian">
+      <h2 class="section-title">Keahlian & Kompetensi</h2>
+      <div class="card">
+        <div class="badge-container">
+          <span class="badge">Bekerja di Bawah Tekanan</span>
+          <span class="badge">Leadership</span>
+          <span class="badge">Termotivasi Secara Mandiri</span>
+          <span class="badge">Bersemangat Tinggi</span>
+          <span class="badge">Cepat Belajar</span>
+          <span class="badge">Pemecahan Masalah Kelompok</span>
+          <span class="badge">Pengembangan Aplikasi Mobile (Database)</span>
+          <span class="badge">React JS Dasar</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pelatihan & Sertifikasi -->
+    <section id="pelatihan">
+      <h2 class="section-title">Pengalaman Pelatihan & Sertifikasi</h2>
+      <div class="card">
+        <ul class="clean-list">
+          <li><strong>Sertifikat Kompetensi:</strong> Pembuatan Aplikasi Mobile Berbasis Database</li>
+          <li><strong>Mini Bootcamp:</strong> Introduction to React JS: Career Insight for Front End Developers Wannabe</li>
+          <li><strong>Hybrid Seminar:</strong> Economic and Business Indonesia Fair – Indonesia Economy Quarter 3 2023, Outlook 2024</li>
+          <li><strong>Webinar:</strong> Cyber Security For Us: Protect Yourself And Your Family From Cyber Attacks</li>
+          <li><strong>Webinar:</strong> Keypro 28: Menghadapi Era Digital 5.0: Peluang dan Tantangan sebagai Web Developer</li>
+          <li><strong>Webinar:</strong> K3 Batch 3: Raih Kesempatan dan Jenjang Karir Ahli K3 Umum</li>
+          <li><strong>Webinar:</strong> From Awareness to Achievement: Strategi Membangun Karier untuk Generasi Z</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak">
+      <h2 class="section-title">Kontak & Informasi</h2>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <strong>Email</strong>
+          adrifavero24@gmail.com
+        </div>
+        <div class="contact-item">
+          <strong>Telepon / WhatsApp</strong>
+          +62-882-3606-0851
+        </div>
+        <div class="contact-item">
+          <strong>Alamat</strong>
+          Perum. Bumi Mas 1 Blok Z No. 15, Madiun
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2026 Adrifa Ammar Savero. Dibuat berdasarkan CV resmi.
+  </footer>
+
+</body>
+</html>
